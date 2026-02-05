@@ -1,39 +1,24 @@
-import os
-from azure.ai.inference import ChatCompletionsClient
-from azure.ai.inference.models import SystemMessage, UserMessage, AssistantMessage
-from azure.core.credentials import AzureKeyCredential
+from flask import Flask
 
-endpoint = "https://models.github.ai/inference"
-model = "gpt-4o-mini"
-token = os.environ["GITHUB_TOKEN"]
+app = Flask(__name__)
 
-client = ChatCompletionsClient(
-    endpoint=endpoint,
-    credential=AzureKeyCredential(token),
-)
+@app.route("/")
+def hello_world():
+    return "Hello, World!"
 
-messages = [
-    SystemMessage("You are a helpful assistant"),
-]
 
-print("Chatbot initialized. Type 'exit' or 'quit' to stop.")
 
-while True:
-    user_input = input("You: ")
-    if user_input.lower() in ["exit", "quit"]:
-        break
+# from ai import get_ai_response
+
+# print("Chatbot initialized. Type 'exit' or 'quit' to stop.")
+
+# while True:
+#     user_input = input("You: ")
+#     if user_input.lower() in ["exit", "quit"]:
+#         break
     
-    messages.append(UserMessage(user_input))
+#     response = get_ai_response(user_input)
+#     print(f"Assistant: {response}")
 
-    response = client.complete(
-        messages=messages,
-        temperature=1.0,
-        top_p=1.0,
-        max_tokens=1000,
-        model=model
-    )
-
-    assistant_response = response.choices[0].message.content
-    print(f"Assistant: {assistant_response}")
-    
-    messages.append(AssistantMessage(assistant_response))
+if __name__ == "__main__":
+    app.run(debug=True)
